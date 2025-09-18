@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>!! تحذير !!</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #111;
+      color: #fff;
+      font-family: 'Share Tech Mono', monospace;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: left;
+      padding: 2rem;
+    }
+
+    .warning-img {
+      width: 450px;        /* حجم المربع */
+      height: 250px;
+      border: 2px solid #2d6698;
+      border-radius: 4px;
+      object-fit: cover;   /* يخلي الصورة تنقص وتتكيف جوه المربع */
+      margin-bottom: 35px;
+    }
+
+    .glitch-text {
+      font-size: 1.4rem;
+      position: relative;
+      color: #fff;
+      white-space: pre-line;
+      line-height: 1.4;
+      max-width: 600px;
+      user-select: none;
+    }
+
+    audio {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- هنا تحط صورتك -->
+  <img src="https://cdn.discordapp.com/attachments/1251167470190985256/1418174703163539627/IMG_6721.jpg?ex=68cd299d&is=68cbd81d&hm=97451db5700b284271634ce527feac27f8ca27a778c10c6e2a785d1df1ed92d4&" alt="تحذير" class="warning-img">
+
+  <div class="glitch-text" id="warning-text" data-text=""></div>
+
+  <audio autoplay loop>
+    <source src="https://cdn.discordapp.com/attachments/1272616815343833163/1415121835477172324/ssstik.io_mlwvv_1757294774811.mp3?ex=68cc9a69&is=68cb48e9&hm=8d41ee2247554ffb983fc8d7781fd64dde1ce544b7027af9c1fd1872d16cbea8&" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const lines = [
+                   "----------------------",
+                   " You Hacked By Almzyoon",
+                   "Hello Admin , Almzyoon here ",
+                   " Sorry You Lose",
+                   "----------------------"
+    ];
+
+    const textEl = document.getElementById("warning-text");
+    let lineIndex = 0;
+    let charIndex = 0;
+    let finalText = "";
+
+    function typeLine() {
+      if (lineIndex < lines.length) {
+        if (charIndex < lines[lineIndex].length) {
+          finalText += lines[lineIndex].charAt(charIndex);
+          textEl.innerHTML = finalText;
+          textEl.setAttribute("data-text", finalText);
+          charIndex++;
+          setTimeout(typeLine, 150);
+        } else {
+          finalText += "\n";
+          charIndex = 0;
+          lineIndex++;
+          setTimeout(typeLine, 900);
+        }
+      } else {
+        setTimeout(() => {
+          window.location.href = "https://discord.gg/Kvn";
+        }, 200002);
+      }
+    }
+
+    window.onload = () => {
+      setTimeout(typeLine, 1500);
+    };
+  </script>
+
+</body>
+</html>
